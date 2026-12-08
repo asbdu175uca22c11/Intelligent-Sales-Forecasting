@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Admin Dashboard</h2>
+        <p class="text-muted mb-0">
+            Manage users, memberships and application activity.
+        </p>
+    </div>
+    <span class="badge bg-danger fs-6">Administrator</span>
+</div>
+
+<!-- Overview Statistics -->
+<h4 class="mb-3">System Overview</h4>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Users</h6>
+                <h2 class="text-primary">{{ stats.total_users }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Free Users</h6>
+                <h2 class="text-success">{{ stats.free_users }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Premium Users</h6>
+                <h2 class="text-warning">{{ stats.premium_users }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Admin Accounts</h6>
+                <h2 class="text-danger">{{ stats.admin_users }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Datasets</h6>
+                <h2 class="text-info">{{ stats.total_datasets }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Forecasts</h6>
+                <h2 class="text-secondary">{{ stats.total_forecasts }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Admin Management Sections -->
+<h4 class="mb-3">Administration</h4>
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>User Management</h5>
+                <p class="text-muted">
+                    View registered users and manage their accounts.
+                </p>
+                <a href="{{ url_for('admin_users') }}" class="btn btn-primary btn-sm">
+    Manage Users
+</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Membership Management</h5>
+                <p class="text-muted">
+                    Manage Free, Premium and Admin membership plans.
+                </p>
+                <span class="badge bg-secondary">Coming next</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Usage Monitoring</h5>
+                <p class="text-muted">
+                    Monitor daily CSV uploads and forecast generations.
+                </p>
+                <span class="badge bg-secondary">Coming next</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Dataset and Forecast Management</h5>
+                <p class="text-muted">
+                    Monitor uploaded datasets and forecast records.
+                </p>
+                <span class="badge bg-secondary">Coming next</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Forecast{% endblock %}
+{% block content %}
+<h2>Forecast: {{ dataset.original_filename }}</h2>
+{% if not result %}
+  <form method="post" class="row g-2" style="max-width:480px">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="col-8"><label class="form-label">Days to forecast (1-90)</label>
+      <input class="form-control" type="number" name="horizon" min="1" max="90" value="30" required></div>
+    <div class="col-4 d-flex align-items-end"><button class="btn btn-teal w-100" type="submit">Run</button></div>
+  </form>
+{% else %}
+  <p>Model: <b>{{ result.model_name }}</b> | Horizon: {{ result.horizon_days }} days | Created: {{ result.created_at }}</p>
+  <table class="table table-bordered w-auto">
+    <thead><tr><th></th><th>MAE</th><th>RMSE</th><th>MAPE (%)</th></tr></thead>
+    <tbody>
+      <tr><th>Model (test period)</th><td>{{ result.mae }}</td><td>{{ result.rmse }}</td><td>{{ result.mape if result.mape is not none else 'N/A (zero actuals)' }}</td></tr>
+      <tr><th>Baseline (same weekday last week)</th><td>{{ result.baseline_mae }}</td><td>{{ result.baseline_rmse }}</td><td>-</td></tr>
+    </tbody>
+  </table>
+  <div class="card mb-3"><div class="card-body"><h5>Recent history and forecast</h5><canvas id="forecastChart" height="90"></canvas></div></div>
+  <div class="card mb-3"><div class="card-body"><h5>Test period: actual vs predicted</h5><canvas id="testChart" height="90"></canvas></div></div>
+  <h5>Forecast table</h5>
+  <div class="table-responsive" style="max-height:320px"><table class="table table-sm table-striped">
+    <thead><tr><th>Date</th><th>Predicted sales</th></tr></thead>
+    <tbody>{% for r in rows %}<tr><td>{{ r.forecast_date }}</td><td>{{ "{:,.2f}".format(r.predicted_sales) }}</td></tr>{% endfor %}</tbody></table></div>
+  <a class="btn btn-teal" href="{{ url_for('download_forecast', forecast_id=result.forecast_id) }}">Download CSV report</a>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if result %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>const FORECAST_DATA = {{ chart_json|safe }};</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endif %}
+{% endblock %}

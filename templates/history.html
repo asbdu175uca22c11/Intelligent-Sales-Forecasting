@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h2>Forecast history</h2>
+{% if not forecasts %}
+  <div class="alert alert-info">No forecasts yet.</div>
+{% else %}
+<div class="table-responsive"><table class="table table-striped">
+  <thead><tr><th>ID</th><th>Dataset</th><th>Model</th><th>Days</th><th>MAE</th><th>RMSE</th><th>Created</th><th></th></tr></thead>
+  <tbody>{% for f in forecasts %}
+    <tr><td>{{ f.forecast_id }}</td><td>{{ f.original_filename }}</td><td>{{ f.model_name }}</td><td>{{ f.horizon_days }}</td><td>{{ f.mae }}</td><td>{{ f.rmse }}</td><td>{{ f.created_at }}</td>
+    <td><a href="{{ url_for('forecast_result', forecast_id=f.forecast_id) }}">View</a> |
+        <a href="{{ url_for('download_forecast', forecast_id=f.forecast_id) }}">CSV</a></td></tr>
+  {% endfor %}</tbody></table></div>
+{% endif %}
+{% endblock %}

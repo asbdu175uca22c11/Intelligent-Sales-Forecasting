@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Upload CSV{% endblock %}
+{% block content %}
+<h2>Upload sales data</h2>
+{% if status %}
+<div class="alert alert-info">
+    <h5>Your Membership: {{ status.plan|title }}</h5>
+
+    {% if status.plan == 'free' %}
+        <p class="mb-1">
+            Today's CSV uploads: {{ status.usage.upload }} / {{ status.limit }}
+        </p>
+        <p class="mb-0">
+            Remaining uploads:
+            {{ [status.limit - status.usage.upload, 0]|max }}
+        </p>
+        <small>Daily limits reset at midnight India time (IST).</small>
+    {% else %}
+        <p class="mb-0">You have unlimited CSV uploads.</p>
+    {% endif %}
+</div>
+{% endif %}
+<p class="text-muted">Required columns: <b>Date, Sales</b>. Optional: Product, Category, Region, Quantity, Customer_ID. Maximum size 5 MB.</p>
+<form method="post" enctype="multipart/form-data" class="mb-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="input-group">
+    <input class="form-control" type="file" name="file" accept=".csv" required>
+    <button class="btn btn-teal" type="submit">Upload and validate</button>
+  </div>
+</form>
+{% if report %}
+  <h4>Data quality report</h4>
+  <table class="table table-sm table-bordered w-auto">
+    <tr><th>Rows uploaded</th><td>{{ report.rows_uploaded }}</td></tr>
+    <tr><th>Duplicate rows removed</th><td>{{ report.duplicates_removed }}</td></tr>
+    <tr><th>Invalid dates</th><td>{{ report.invalid_dates }}</td></tr>
+    <tr><th>Missing / invalid sales</th><td>{{ report.missing_or_invalid_sales }}</td></tr>
+    <tr><th>Negative sales removed</th><td>{{ report.negative_sales_removed }}</td></tr>
+    <tr><th>Rows after cleaning</th><td>{{ report.rows_after_clean }}</td></tr>
+    <tr><th>Date range</th><td>{{ report.date_start }} to {{ report.date_end }}</td></tr>
+  </table>
+  <h4>Preview (first 10 rows)</h4>
+  <div class="table-responsive"><table class="table table-striped table-sm">
+    <thead><tr>{% for c in preview_cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in preview_rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  <a class="btn btn-teal" href="{{ url_for('dashboard', dataset_id=dataset_id) }}">View analytics</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('forecast', dataset_id=dataset_id) }}">Generate forecast</a>
+{% endif %}
+{% endblock %}

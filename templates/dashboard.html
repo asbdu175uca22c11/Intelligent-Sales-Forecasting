@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ session.user_name }}</h2>
+{% if not datasets %}
+  <div class="alert alert-info">No datasets yet. <a href="{{ url_for('upload') }}">Upload a CSV</a> to begin.</div>
+{% else %}
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-md-4"><label class="form-label">Dataset</label>
+      <select class="form-select" name="dataset_id">
+        {% for d in datasets %}<option value="{{ d.dataset_id }}" {% if d.dataset_id == selected %}selected{% endif %}>{{ d.original_filename }} ({{ d.uploaded_at }})</option>{% endfor %}
+      </select></div>
+    <div class="col-md-3"><label class="form-label">From</label><input class="form-control" type="date" name="start" value="{{ start }}"></div>
+    <div class="col-md-3"><label class="form-label">To</label><input class="form-control" type="date" name="end" value="{{ end }}"></div>
+    <div class="col-md-2 d-flex align-items-end"><button class="btn btn-teal w-100" type="submit">Apply</button></div>
+  </form>
+  {% if summary %}
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card stat"><div class="card-body"><div class="small text-muted">Total sales</div><div class="h4">{{ "{:,.2f}".format(summary.total_sales) }}</div></div></div></div>
+    <div class="col-md-3"><div class="card stat"><div class="card-body"><div class="small text-muted">Average daily sales</div><div class="h4">{{ "{:,.2f}".format(summary.average_daily_sales) }}</div></div></div></div>
+    <div class="col-md-3"><div class="card stat"><div class="card-body"><div class="small text-muted">Best day</div><div class="h5">{{ summary.best_day }}</div></div></div></div>
+    <div class="col-md-3"><div class="card stat"><div class="card-body"><div class="small text-muted">Days covered</div><div class="h4">{{ summary.days }}</div></div></div></div>
+  </div>
+  <div class="card mb-4"><div class="card-body"><h5>Daily sales trend</h5><canvas id="trendChart" height="90"></canvas></div></div>
+  <div class="row g-3" id="breakdownRow"></div>
+  {% if segments %}
+  <h5 class="mt-4">Customer segments (K-Means on recency, frequency, monetary)</h5>
+  <table class="table table-sm table-bordered w-auto"><thead><tr><th>Segment</th><th>Customers</th><th>Avg recency (days)</th><th>Avg frequency</th><th>Avg spend</th></tr></thead>
+  <tbody>{% for s in segments %}<tr><td>{{ s.segment }}</td><td>{{ s.customers }}</td><td>{{ s.avg_recency }}</td><td>{{ s.avg_frequency }}</td><td>{{ s.avg_monetary }}</td></tr>{% endfor %}</tbody></table>
+  {% endif %}
+  <div class="mt-4">
+    <a class="btn btn-teal" href="{{ url_for('forecast', dataset_id=selected) }}">Generate forecast</a>
+    <form class="d-inline" method="post" action="{{ url_for('delete_dataset', dataset_id=selected) }}" onsubmit="return confirm('Delete this dataset and its forecasts?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-outline-danger" type="submit">Delete dataset</button></form>
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if summary %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>const DASH_DATA = {{ chart_json|safe }};</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endif %}
+{% endblock %}

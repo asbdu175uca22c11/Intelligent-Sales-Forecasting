@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero text-center">
+  <h1>Intelligent Sales Forecasting and Business Analytics System</h1>
+  <p class="lead">Upload your sales CSV, explore trends, and forecast future sales with machine learning.</p>
+  {% if session.user_id %}
+    <a class="btn btn-teal btn-lg" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+  {% else %}
+    <a class="btn btn-teal btn-lg me-2" href="{{ url_for('register') }}">Get Started</a>
+    <a class="btn btn-outline-primary btn-lg" href="{{ url_for('login') }}">Login</a>
+  {% endif %}
+</div>
+{% endblock %}

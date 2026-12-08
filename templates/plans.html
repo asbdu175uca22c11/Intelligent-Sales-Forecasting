@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Premium Plans{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-9">
+<h2 class="mb-2">Choose Your Premium Plan</h2>
+<p class="text-muted">Your current plan: <strong>{{ status.plan|title }}</strong></p>
+{% if status.plan == 'free' %}
+<div class="alert alert-info">
+    Today you have used {{ status.usage.upload }} of 5 CSV uploads and {{ status.usage.forecast }} of 5 forecasts.
+    Daily limits reset at midnight India time (IST).
+</div>
+
+{% elif status.plan == 'admin' %}
+<div class="alert alert-success">
+    Your account currently has Admin access. You have unlimited access to all features.
+</div>
+
+{% elif status.plan == 'premium' %}
+<div class="alert alert-success">
+    Your account currently has Premium access.
+</div>
+{% endif %}
+<div class="row g-3">
+<div class="col-md-6"><div class="card h-100"><div class="card-body"><h4>Free</h4><h2>₹0</h2><ul><li>5 CSV uploads per day</li><li>5 forecast generations per day</li><li>Dashboard, analytics, history and downloads</li></ul>{% if status.plan == 'free' %}<span class="badge bg-success">Current plan</span>{% endif %}</div></div></div>
+<div class="col-md-6"><div class="card h-100 border-primary"><div class="card-body"><h4>Premium</h4><h2>₹150 <small class="fs-6 text-muted">/ month</small></h2><h3>₹1,050 <small class="fs-6 text-muted">/ year</small></h3><ul><li>Unlimited CSV uploads</li><li>Unlimited forecast generations</li><li>All dashboard and analytics features</li><li>Forecast history and downloads</li></ul><button class="btn btn-primary" type="button" disabled>Payment coming soon</button><p class="small text-muted mt-2 mb-0">Online payments are not connected yet. Premium activation is currently managed by the project administrator for testing.</p></div></div></div>
+</div></div></div>
+{% endblock %}

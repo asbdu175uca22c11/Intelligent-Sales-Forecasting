@@ -1,0 +1,9 @@
+:root { --navy: #14305c; --teal: #1a9aa0; }
+body { background: #f4f7fb; }
+.app-nav { background: var(--navy); }
+.btn-teal { background: var(--teal); color: #fff; border: none; }
+.btn-teal:hover { background: #147a7f; color: #fff; }
+.hero { padding: 4rem 1rem; }
+.hero h1 { color: var(--navy); font-weight: 700; }
+.stat { border-left: 4px solid var(--teal); }
+.card { border: none; box-shadow: 0 1px 4px rgba(20, 48, 92, 0.12); }

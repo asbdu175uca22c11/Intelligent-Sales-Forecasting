@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}User Management{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>User Management</h2>
+        <p class="text-muted mb-0">
+            View and manage registered user accounts.
+        </p>
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="btn btn-outline-primary">
+        Back to Admin Dashboard
+    </a>
+</div>
+
+<!-- Search Users -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <form method="GET" action="{{ url_for('admin_users') }}">
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by name or email"
+                    value="{{ search }}"
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a href="{{ url_for('admin_users') }}"
+                   class="btn btn-outline-secondary">
+                    Clear
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<!-- Registered Users Table -->
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <h5 class="mb-3">Registered Users</h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>User ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Membership</th>
+                        <th>Account Status</th>
+                        <th>Action</th>
+                        <th>Registered Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.user_id }}</td>
+
+                        <td>{{ user.full_name }}</td>
+
+                        <td>{{ user.email }}</td>
+
+                        <td>
+                            {% if user.plan == 'admin' %}
+                                <span class="badge bg-danger">Admin</span>
+                            {% elif user.plan == 'premium' %}
+                                <span class="badge bg-warning text-dark">Premium</span>
+                            {% else %}
+                                <span class="badge bg-success">Free</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if user.is_active == 1 %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-danger">Blocked</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+    {{ user.created_at }}
+</td>
+
+<td>
+    {% if user.plan == 'admin' or user.user_id == session.get('user_id') %}
+
+        <span class="text-muted">Protected</span>
+
+    {% else %}
+
+        <form method="POST"
+              action="{{ url_for('toggle_user_status', user_id=user.user_id) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            {% if user.is_active == 1 %}
+                <button type="submit" class="btn btn-danger btn-sm">
+                    Block
+                </button>
+            {% else %}
+                <button type="submit" class="btn btn-success btn-sm">
+                    Unblock
+                </button>
+            {% endif %}
+
+        </form>
+
+    {% endif %}
+</td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No users found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="text-muted mb-0">
+            Total users displayed: {{ users|length }}
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}
