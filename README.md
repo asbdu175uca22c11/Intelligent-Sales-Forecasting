@@ -68,3 +68,42 @@ python -c "import sqlite3; db=sqlite3.connect('instance/sales.db'); db.execute('
 ```
 
 To return the account to Free, replace `premium` with `free`. Never expose this database update as a public web route.
+
+
+## Project Screenshots
+
+The following screenshots demonstrate the main features of the Intelligent Sales Forecasting and Business Analytics System.
+
+
+### 1. Home Page
+![Home Page](screenshots/home.png)
+
+### 2. Login Page
+![Login Page](screenshots/login.png)
+
+### 3. Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### 4. User Management
+![User Management](screenshots/user-management.png)
+
+### 5. Upload Sales Data
+![Upload Sales Data](screenshots/upload-sales-data.png)
+
+### 6. Sales Data
+![Sales Data](screenshots/sales-data.png)
+
+### 7. Sales Forecasting
+![Sales Forecasting](screenshots/sales-forecasting.png)
+
+### 8. Actual Sales Graph
+![Actual Sales Graph](screenshots/actual%20graph.png)
+
+### 9. Actual vs Predicted Graph
+![Actual vs Predicted](screenshots/actual-vs-predicted.png)
+
+### 10. Forecast History
+![Forecast History](screenshots/forecast-history.png)
+
+### 11. Download Report
+![Download Report](screenshots/download-report.png)
