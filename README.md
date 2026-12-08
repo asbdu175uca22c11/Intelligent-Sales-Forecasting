@@ -11,6 +11,20 @@ view metrics (MAE, RMSE, MAPE) against a baseline, see history, download the for
 Python 3.10+, Flask, Pandas, NumPy, scikit-learn, XGBoost (optional - falls back to
 scikit-learn GradientBoostingRegressor), SQLite (built into Python), Bootstrap 5 and Chart.js (loaded from CDN, internet needed in the browser).
 
+## Key Features
+
+- User registration and secure login.
+- Admin dashboard and user management.
+- Upload sales data using CSV files.
+- Automatic sales data validation and cleaning.
+- Interactive sales analytics and visualizations.
+- Future sales forecasting using XGBoost or GradientBoostingRegressor.
+- Model evaluation using MAE, RMSE and MAPE.
+- Comparison of actual and predicted sales.
+- Forecast history tracking.
+- Download forecast reports as CSV.
+- Free and Premium membership management.
+
 ## Setup on Windows (step by step)
 1. Install Python from https://www.python.org/downloads/ - tick **"Add python.exe to PATH"**.
 2. Install Visual Studio Code from https://code.visualstudio.com/ and open this folder (File > Open Folder).
