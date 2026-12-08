@@ -76,34 +76,34 @@ The following screenshots demonstrate the main features of the Intelligent Sales
 
 
 ### 1. Home Page
-![Home Page](screenshots/home.png)
+![Home Page](screenshots/Home.png)
 
 ### 2. Login Page
-![Login Page](screenshots/login.png)
+![Login Page](screenshots/Login.png)
 
 ### 3. Admin Dashboard
-![Admin Dashboard](screenshots/admin%20dashboard.png)
+![Admin Dashboard](screenshots/Admin%20Dashboard.png)
 
 ### 4. User Management
-![User Management](screenshots/user%20management.png)
+![User Management](screenshots/User%20Management.png)
 
 ### 5. Upload Sales Data
-![Upload Sales Data](screenshots/upload%20sales%20data.png)
+![Upload Sales Data](screenshots/Upload%20Sales%20Data.png)
 
-### 6. Sales Data
-![Sales Data](screenshots/sales%20data.png)
+### 6. Sales Data Page
+![Sales Data Page](screenshots/Sales%20Data%20Page.png)
 
 ### 7. Sales Forecasting
-![Sales Forecasting](screenshots/sales%20forecasting.png)
+![Sales Forecasting](screenshots/Sales%20Forecasting.png)
 
 ### 8. Actual Sales Graph
-![Actual Sales Graph](screenshots/actual%20graph.png)
+![Actual Sales Graph](screenshots/Actual%20graph.png)
 
 ### 9. Actual vs Predicted Graph
-![Actual vs Predicted](screenshots/actual%20vs%20predicted.png)
+![Actual vs Predicted Graph](screenshots/Actual%20vs%20Predicted%20Graph.png)
 
 ### 10. Forecast History
-![Forecast History](screenshots/forecast%20history.png)
+![Forecast History](screenshots/Forecast%20History.png)
 
 ### 11. Download Report
-![Download Report](screenshots/download%20report.png)
+![Download Report](screenshots/Download.png)
