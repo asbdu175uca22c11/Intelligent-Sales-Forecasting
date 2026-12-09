@@ -304,11 +304,13 @@ def create_app(test_config=None):
                 try:
                     db = get_db()
 
-                    user_count = db.execute(
-                        "SELECT COUNT(*) FROM users"
-                    ).fetchone()[0]
+                    admin_emails = {
+                        item.strip().lower()
+                        for item in os.environ.get("ADMIN_EMAILS", "").split(",")
+                        if item.strip()
+                    }
 
-                    assigned_plan = "admin" if user_count == 0 else "free"
+                    assigned_plan = "admin" if email.strip().lower() in admin_emails else "free"
 
                     db.execute(
                         "INSERT INTO users (full_name, email, password_hash, plan) "
